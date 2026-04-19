@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Haoran Deng · Tenor — The Juilliard School</title>
+
+<meta name="ext-resource-dependency" content="assets/headshot.webp" data-resource-id="headshot" />
+
+<template id="__bundler_thumbnail" data-bg-color="#f4ede0">
+  <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+    <rect width="400" height="400" fill="#f4ede0"/>
+    <circle cx="200" cy="200" r="120" fill="none" stroke="#b08840" stroke-width="1.5"/>
+    <text x="200" y="228" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="110" font-weight="300" fill="#0e0d0b">HD</text>
+    <line x1="140" y1="300" x2="260" y2="300" stroke="#b08840" stroke-width="1"/>
+    <text x="200" y="330" text-anchor="middle" font-family="Georgia, serif" font-size="12" letter-spacing="3" fill="#8a6a30">TENOR</text>
+  </svg>
+</template>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Libre+Caslon+Text:ital,wght@0,400;1,400&display=swap" />
+
+<link rel="stylesheet" href="styles.css" />
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="curtain-top"></div>
+<div id="root"></div>
+
+<script type="text/babel" src="components/Nav.jsx"></script>
+<script type="text/babel" src="components/Hero.jsx"></script>
+<script type="text/babel" src="components/About.jsx"></script>
+<script type="text/babel" src="components/Repertoire.jsx"></script>
+<script type="text/babel" src="components/Performances.jsx"></script>
+<script type="text/babel" src="components/Engagements.jsx"></script>
+<script type="text/babel" src="components/Training.jsx"></script>
+<script type="text/babel" src="components/Gallery.jsx"></script>
+<script type="text/babel" src="components/Contact.jsx"></script>
+<script type="text/babel" src="components/TweaksPanel.jsx"></script>
+
+<script type="text/babel">
+const App = () => {
+  // Scroll-reveal observer
+  React.useEffect(() => {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('in');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <>
+      <Nav />
+      <main>
+        <Hero />
+        <About />
+        <Repertoire />
+        <Performances />
+        <Engagements />
+        <Training />
+        <Gallery />
+        <Contact />
+      </main>
+      <TweaksPanel />
+    </>
+  );
+};
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
