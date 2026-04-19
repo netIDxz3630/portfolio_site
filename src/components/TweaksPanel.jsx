@@ -1,24 +1,19 @@
-// In-page tweaks panel.
-const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
-  "palette": "ink-ivory-gold",
-  "density": "editorial",
-  "displayFont": "cormorant",
-  "heroHeadline": "Haoran Deng",
-  "heroTagline": "A voice shaped by conservatory rigor — an instrument prepared for the stage.",
-  "imageTreatment": "warm-sepia"
-}/*EDITMODE-END*/;
+import { useState, useEffect } from 'react'
+
+const TWEAK_DEFAULTS = {
+  palette: 'ink-ivory-gold',
+  density: 'editorial',
+  displayFont: 'cormorant',
+  heroHeadline: 'Haoran Deng',
+  heroTagline: 'A voice shaped by conservatory rigor \u2014 an instrument prepared for the stage.',
+  imageTreatment: 'warm-sepia',
+};
 
 const PALETTES = {
   'ink-ivory-gold': { ink: '#0e0d0b', ivory: '#f4ede0', paper: '#fbf6ec', darkIvory: '#2a2620', gold: '#b08840', goldSoft: '#c9a768', goldDeep: '#8a6a30' },
   'midnight-navy':  { ink: '#0a1220', ivory: '#f1ece2', paper: '#f8f3e7', darkIvory: '#1c2435', gold: '#a88648', goldSoft: '#c4a066', goldDeep: '#856830' },
   'burgundy-hall':  { ink: '#1a0e10', ivory: '#f4ece0', paper: '#faf2e6', darkIvory: '#2e1a1d', gold: '#a0743d', goldSoft: '#c19566', goldDeep: '#7d5828' },
   'pure-mono':      { ink: '#0f0f0f', ivory: '#f5f5f0', paper: '#fafaf5', darkIvory: '#26251f', gold: '#6b6b66', goldSoft: '#8a8a85', goldDeep: '#4a4a48' },
-};
-
-const DENSITIES = {
-  'editorial': { sectionY: 140, container: 1440 },
-  'airy': { sectionY: 200, container: 1400 },
-  'compact': { sectionY: 96, container: 1280 },
 };
 
 const FONTS = {
@@ -35,13 +30,45 @@ const IMAGE_TREATMENTS = {
   'black-white': 'grayscale(1) contrast(1.1)',
 };
 
-const TweaksPanel = () => {
-  const [open, setOpen] = React.useState(false);
-  const [active, setActive] = React.useState(false);
-  const [state, setState] = React.useState(TWEAK_DEFAULTS);
+function hexAlpha(hex, a) {
+  const h = hex.replace('#','');
+  const r = parseInt(h.substring(0,2),16), g = parseInt(h.substring(2,4),16), b = parseInt(h.substring(4,6),16);
+  return `rgba(${r},${g},${b},${a})`;
+}
 
-  // listen for host
-  React.useEffect(() => {
+function adjustLight(hex, pct) {
+  const h = hex.replace('#','');
+  let r = parseInt(h.substring(0,2),16), g = parseInt(h.substring(2,4),16), b = parseInt(h.substring(4,6),16);
+  r = Math.max(0, Math.min(255, r + pct));
+  g = Math.max(0, Math.min(255, g + pct));
+  b = Math.max(0, Math.min(255, b + pct));
+  return `rgb(${r},${g},${b})`;
+}
+
+const inputStyle = {
+  width: '100%', padding: '10px 12px', border: '1px solid var(--ink-15)', borderRadius: 3,
+  background: 'var(--paper)', fontSize: 13, fontFamily: 'var(--font-sans)', color: 'var(--ink)',
+};
+
+const TweakField = ({ label, children }) => (
+  <div style={{ marginBottom: 16 }}>
+    <div style={{ fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--ink-50)', marginBottom: 8 }}>{label}</div>
+    {children}
+  </div>
+);
+
+const Select = ({ value, onChange, opts }) => (
+  <select value={value} onChange={e => onChange(e.target.value)} style={inputStyle}>
+    {opts.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+  </select>
+);
+
+const TweaksPanel = () => {
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(false);
+  const [state, setState] = useState(TWEAK_DEFAULTS);
+
+  useEffect(() => {
     const handler = (e) => {
       const d = e.data;
       if (!d || typeof d !== 'object') return;
@@ -49,13 +76,11 @@ const TweaksPanel = () => {
       if (d.type === '__deactivate_edit_mode') { setActive(false); setOpen(false); }
     };
     window.addEventListener('message', handler);
-    // announce AFTER listener attached
     try { window.parent.postMessage({ type: '__edit_mode_available' }, '*'); } catch {}
     return () => window.removeEventListener('message', handler);
   }, []);
 
-  // Apply changes
-  React.useEffect(() => {
+  useEffect(() => {
     const root = document.documentElement;
     const p = PALETTES[state.palette] || PALETTES['ink-ivory-gold'];
     root.style.setProperty('--ink', p.ink);
@@ -77,14 +102,23 @@ const TweaksPanel = () => {
 
     root.style.setProperty('--font-display', FONTS[state.displayFont] || FONTS.cormorant);
 
-    // update sections
     document.documentElement.dataset.density = state.density;
 
-    // image treatment
     document.querySelectorAll('[data-headshot-img], section#gallery img').forEach(img => {
       img.style.filter = IMAGE_TREATMENTS[state.imageTreatment] || IMAGE_TREATMENTS['warm-sepia'];
     });
   }, [state]);
+
+  // Density CSS side-effect
+  useEffect(() => {
+    const styleEl = document.createElement('style');
+    styleEl.textContent = `
+      [data-density="airy"] section { padding-top: 200px !important; padding-bottom: 200px !important; }
+      [data-density="compact"] section { padding-top: 96px !important; padding-bottom: 96px !important; }
+    `;
+    document.head.appendChild(styleEl);
+    return () => styleEl.remove();
+  }, []);
 
   const update = (k, v) => {
     const next = { ...state, [k]: v };
@@ -115,12 +149,12 @@ const TweaksPanel = () => {
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20, paddingBottom: 12, borderBottom: '1px solid var(--ink-15)' }}>
             <div style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: 20 }}>Tweaks</div>
-            <button onClick={() => setOpen(false)} style={{ fontSize: 18, color: 'var(--ink-50)' }}>×</button>
+            <button onClick={() => setOpen(false)} style={{ fontSize: 18, color: 'var(--ink-50)' }}>&times;</button>
           </div>
 
           <TweakField label="Palette">
             <Select value={state.palette} onChange={v => update('palette', v)} opts={[
-              ['ink-ivory-gold', 'Ink · Ivory · Gold'],
+              ['ink-ivory-gold', 'Ink \u00B7 Ivory \u00B7 Gold'],
               ['midnight-navy', 'Midnight Navy'],
               ['burgundy-hall', 'Burgundy Hall'],
               ['pure-mono', 'Pure Mono'],
@@ -166,46 +200,4 @@ const TweaksPanel = () => {
   );
 };
 
-const inputStyle = {
-  width: '100%', padding: '10px 12px', border: '1px solid var(--ink-15)', borderRadius: 3,
-  background: 'var(--paper)', fontSize: 13, fontFamily: 'var(--font-sans)', color: 'var(--ink)',
-};
-
-const TweakField = ({ label, children }) => (
-  <div style={{ marginBottom: 16 }}>
-    <div style={{ fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--ink-50)', marginBottom: 8 }}>{label}</div>
-    {children}
-  </div>
-);
-
-const Select = ({ value, onChange, opts }) => (
-  <select value={value} onChange={e => onChange(e.target.value)} style={inputStyle}>
-    {opts.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-  </select>
-);
-
-function hexAlpha(hex, a) {
-  const h = hex.replace('#','');
-  const r = parseInt(h.substring(0,2),16), g = parseInt(h.substring(2,4),16), b = parseInt(h.substring(4,6),16);
-  return `rgba(${r},${g},${b},${a})`;
-}
-function adjustLight(hex, pct) {
-  const h = hex.replace('#','');
-  let r = parseInt(h.substring(0,2),16), g = parseInt(h.substring(2,4),16), b = parseInt(h.substring(4,6),16);
-  r = Math.max(0, Math.min(255, r + pct));
-  g = Math.max(0, Math.min(255, g + pct));
-  b = Math.max(0, Math.min(255, b + pct));
-  return `rgb(${r},${g},${b})`;
-}
-
-// Apply density side effect
-(function setupDensityCSS() {
-  const styleEl = document.createElement('style');
-  styleEl.textContent = `
-    [data-density="airy"] section { padding-top: 200px !important; padding-bottom: 200px !important; }
-    [data-density="compact"] section { padding-top: 96px !important; padding-bottom: 96px !important; }
-  `;
-  document.head.appendChild(styleEl);
-})();
-
-window.TweaksPanel = TweaksPanel;
+export default TweaksPanel

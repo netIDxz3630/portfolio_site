@@ -1,7 +1,7 @@
 const TRAINING = {
   institutions: [
-    { period: '2024 – 2026', name: 'The Juilliard School', detail: 'Master of Music, Vocal Arts', city: 'New York, NY' },
-    { period: '2020 – 2024', name: 'Curtis Institute of Music', detail: 'Bachelor of Music, Voice', city: 'Philadelphia, PA' },
+    { period: '2024 \u2013 2026', name: 'The Juilliard School', detail: 'Master of Music, Vocal Arts', city: 'New York, NY' },
+    { period: '2020 \u2013 2024', name: 'Curtis Institute of Music', detail: 'Bachelor of Music, Voice', city: 'Philadelphia, PA' },
     { period: 'Summer 2024', name: 'Music Academy of the West', detail: 'Lehrer Vocal Fellow', city: 'Santa Barbara, CA' },
     { period: 'Summer 2023', name: "Aspen Music Festival", detail: 'Opera Fellow', city: 'Aspen, CO' },
   ],
@@ -14,10 +14,10 @@ const TRAINING = {
   ],
   awards: [
     { year: '2025', title: 'Marilyn Horne Song Competition', detail: 'First Prize' },
-    { year: '2025', title: 'Gerda Lissner Foundation', detail: 'Finalist — Lieder/Song Division' },
+    { year: '2025', title: 'Gerda Lissner Foundation', detail: 'Finalist \u2014 Lieder/Song Division' },
     { year: '2024', title: 'Metropolitan Opera Laffont Competition', detail: 'Eastern Region Winner' },
     { year: '2024', title: "George London Foundation", detail: 'Encouragement Award' },
-    { year: '2023', title: 'Liederkranz Foundation Competition', detail: 'Second Prize — Lieder' },
+    { year: '2023', title: 'Liederkranz Foundation Competition', detail: 'Second Prize \u2014 Lieder' },
   ],
 };
 
@@ -26,7 +26,7 @@ const Training = () => {
     <section id="training" style={{ padding: '140px 0', background: 'var(--ivory)' }}>
       <div className="container">
         <div style={{ marginBottom: 64 }}>
-          <div className="eyebrow" style={{ marginBottom: 20 }}>V · The Lineage</div>
+          <div className="eyebrow" style={{ marginBottom: 20 }}>V &middot; The Lineage</div>
           <h2 className="display" style={{ fontSize: 'clamp(40px, 5vw, 72px)', color: 'var(--ink)', maxWidth: 900 }}>
             Training, teachers, &amp; <span style={{ color: 'var(--gold-deep)', fontStyle: 'italic' }}>recognition</span>.
           </h2>
@@ -37,7 +37,6 @@ const Training = () => {
           <div>
             <div className="eyebrow" style={{ marginBottom: 24, color: 'var(--ink-50)' }}>Institutions &amp; Programs</div>
             <div style={{ position: 'relative' }}>
-              {/* Timeline spine */}
               <div style={{ position: 'absolute', left: 8, top: 12, bottom: 12, width: 1, background: 'var(--ink-15)' }} />
               {TRAINING.institutions.map((it, i) => (
                 <div key={i} style={{ position: 'relative', paddingLeft: 40, paddingBottom: 36 }}>
@@ -54,12 +53,11 @@ const Training = () => {
                   <div style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: 26, color: 'var(--ink)', marginBottom: 4, lineHeight: 1.15 }}>
                     {it.name}
                   </div>
-                  <div style={{ fontSize: 14, color: 'var(--ink-70)', fontFamily: 'var(--font-serif)' }}>{it.detail} · {it.city}</div>
+                  <div style={{ fontSize: 14, color: 'var(--ink-70)', fontFamily: 'var(--font-serif)' }}>{it.detail} &middot; {it.city}</div>
                 </div>
               ))}
             </div>
 
-            {/* Teachers */}
             <div style={{ marginTop: 40, paddingTop: 40, borderTop: '1px solid var(--ink-15)' }}>
               <div className="eyebrow" style={{ marginBottom: 24, color: 'var(--ink-50)' }}>Principal Teachers &amp; Coaches</div>
               <div style={{ display: 'grid', gap: 14 }}>
@@ -76,7 +74,7 @@ const Training = () => {
 
           {/* RIGHT — Awards */}
           <div style={{ background: 'var(--ink)', color: 'var(--ivory)', padding: 48, borderRadius: 4, position: 'relative', overflow: 'hidden' }}>
-            <div aria-hidden style={{
+            <div aria-hidden="true" style={{
               position: 'absolute', top: -80, right: -80, width: 300, height: 300,
               background: 'radial-gradient(circle, rgba(176,136,64,0.15), transparent 70%)',
               pointerEvents: 'none',
@@ -102,7 +100,7 @@ const Training = () => {
               </div>
 
               <div style={{ marginTop: 32, fontSize: 13, color: 'rgba(244,237,224,0.5)', fontFamily: 'var(--font-display)', fontStyle: 'italic' }}>
-                Full curriculum vitae available in the downloadable résumé.
+                Full curriculum vitae available in the downloadable r&eacute;sum&eacute;.
               </div>
             </div>
           </div>
@@ -118,4 +116,4 @@ const Training = () => {
   );
 };
 
-window.Training = Training;
+export default Training

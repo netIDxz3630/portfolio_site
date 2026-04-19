@@ -1,6 +1,78 @@
+import { useState, useEffect } from 'react'
+import headshotImg from '../assets/headshot.webp'
+
+const PortraitFrame = () => {
+  return (
+    <div style={{ position: 'relative', aspectRatio: '4 / 5' }}>
+      {/* Gold frame offset */}
+      <div aria-hidden="true" style={{
+        position: 'absolute',
+        top: 20, left: 20, right: -20, bottom: -20,
+        border: '1px solid var(--gold)',
+        borderRadius: 2,
+        pointerEvents: 'none',
+      }} />
+      {/* Corner ornaments */}
+      {[
+        { top: 14, left: -6 },
+        { top: 14, right: -6, transform: 'scaleX(-1)' },
+        { bottom: -26, left: -6, transform: 'scaleY(-1)' },
+        { bottom: -26, right: -6, transform: 'scale(-1,-1)' },
+      ].map((pos, i) => (
+        <svg key={i} width="20" height="20" viewBox="0 0 20 20" style={{ position: 'absolute', ...pos, color: 'var(--gold)' }}>
+          <path d="M0 0 L20 0 L20 1 L1 1 L1 20 L0 20 Z" fill="currentColor" />
+        </svg>
+      ))}
+
+      {/* The photo */}
+      <div style={{
+        position: 'relative',
+        width: '100%', height: '100%',
+        overflow: 'hidden',
+        background: 'var(--ink)',
+        borderRadius: 2,
+        boxShadow: '0 40px 80px rgba(14,13,11,0.18), 0 8px 20px rgba(14,13,11,0.08)',
+      }}>
+        <img
+          src={headshotImg}
+          alt="Haoran Deng, tenor"
+          style={{
+            width: '100%', height: '100%',
+            objectFit: 'cover',
+            objectPosition: 'center top',
+            filter: 'grayscale(0.15) contrast(1.05) brightness(0.98) sepia(0.08)',
+          }}
+        />
+        {/* Dark vignette */}
+        <div aria-hidden="true" style={{
+          position: 'absolute', inset: 0,
+          background: 'radial-gradient(ellipse at center, transparent 50%, rgba(14,13,11,0.25) 100%)',
+          pointerEvents: 'none',
+        }} />
+        {/* Bottom caption band */}
+        <div style={{
+          position: 'absolute', left: 0, right: 0, bottom: 0,
+          padding: '32px 24px 20px',
+          background: 'linear-gradient(to top, rgba(14,13,11,0.9), transparent)',
+          color: 'var(--ivory)',
+          display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end',
+        }}>
+          <div>
+            <div className="eyebrow" style={{ color: 'var(--gold-soft)', marginBottom: 4 }}>Photograph</div>
+            <div style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: 14 }}>New York, 2026</div>
+          </div>
+          <div style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: 14, color: 'var(--gold-soft)' }}>
+            plate i.
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const Hero = () => {
-  const [loaded, setLoaded] = React.useState(false);
-  React.useEffect(() => {
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => {
     const t = setTimeout(() => setLoaded(true), 100);
     return () => clearTimeout(t);
   }, []);
@@ -15,7 +87,7 @@ const Hero = () => {
       background: 'var(--ivory)',
     }}>
       {/* Ambient background texture */}
-      <div aria-hidden style={{
+      <div aria-hidden="true" style={{
         position: 'absolute', inset: 0,
         background: 'radial-gradient(ellipse at 80% 20%, rgba(176,136,64,0.08) 0%, transparent 55%), radial-gradient(ellipse at 10% 80%, rgba(107,31,35,0.04) 0%, transparent 50%)',
         pointerEvents: 'none',
@@ -30,7 +102,7 @@ const Hero = () => {
           opacity: loaded ? 1 : 0, transition: 'opacity 1200ms var(--ease)',
         }} className="hero-masthead">
           <span className="eyebrow">MMXXVI · New York City</span>
-          <span className="eyebrow">Portfolio № 01</span>
+          <span className="eyebrow">Portfolio No 01</span>
           <span className="eyebrow">Lyric Tenor</span>
         </div>
 
@@ -44,7 +116,7 @@ const Hero = () => {
           <div>
             <div className="reveal in" style={{ marginBottom: 32, transitionDelay: '200ms' }}>
               <div className="eyebrow" style={{ marginBottom: 24 }}>
-                <span style={{ color: 'var(--gold)' }}>◆</span> &nbsp; Tenor &nbsp;·&nbsp; The Juilliard School
+                <span style={{ color: 'var(--gold)' }}>&#9670;</span> &nbsp; Tenor &nbsp;&middot;&nbsp; The Juilliard School
               </div>
             </div>
 
@@ -85,10 +157,10 @@ const Hero = () => {
               transitionDelay: '800ms',
             }}>
               <a href="#performances" className="btn btn-solid">
-                Watch Performance <span className="arrow">→</span>
+                Watch Performance <span className="arrow">&rarr;</span>
               </a>
               <a href="mailto:haoran.deng@juilliard.edu?subject=R%C3%A9sum%C3%A9%20request" className="btn btn-ghost">
-                Download Résumé
+                Download R&eacute;sum&eacute;
               </a>
               <a href="#contact" className="btn btn-ghost">
                 Contact
@@ -112,10 +184,10 @@ const Hero = () => {
           gap: 32,
         }}>
           {[
-            { k: 'VOICE TYPE', v: 'Lyric Tenor', sub: 'C3 – D♭5' },
+            { k: 'VOICE TYPE', v: 'Lyric Tenor', sub: 'C3 – D\u266D5' },
             { k: 'CURRENT', v: 'M.M. Candidate', sub: 'Juilliard · 2026' },
             { k: 'LANGUAGES', v: 'IT · FR · DE', sub: 'EN · Mandarin' },
-            { k: 'RECENT', v: 'Tamino', sub: 'Die Zauberflöte' },
+            { k: 'RECENT', v: 'Tamino', sub: 'Die Zauberfl\u00F6te' },
           ].map((f, i) => (
             <div key={i}>
               <div className="eyebrow" style={{ marginBottom: 10 }}>{f.k}</div>
@@ -145,73 +217,4 @@ const Hero = () => {
   );
 };
 
-const PortraitFrame = () => {
-  return (
-    <div style={{ position: 'relative', aspectRatio: '4 / 5' }}>
-      {/* Gold frame offset */}
-      <div aria-hidden style={{
-        position: 'absolute',
-        top: 20, left: 20, right: -20, bottom: -20,
-        border: '1px solid var(--gold)',
-        borderRadius: 2,
-        pointerEvents: 'none',
-      }} />
-      {/* Corner ornaments */}
-      {[
-        { top: 14, left: -6 },
-        { top: 14, right: -6, transform: 'scaleX(-1)' },
-        { bottom: -26, left: -6, transform: 'scaleY(-1)' },
-        { bottom: -26, right: -6, transform: 'scale(-1,-1)' },
-      ].map((pos, i) => (
-        <svg key={i} width="20" height="20" viewBox="0 0 20 20" style={{ position: 'absolute', ...pos, color: 'var(--gold)' }}>
-          <path d="M0 0 L20 0 L20 1 L1 1 L1 20 L0 20 Z" fill="currentColor" />
-        </svg>
-      ))}
-
-      {/* The photo */}
-      <div style={{
-        position: 'relative',
-        width: '100%', height: '100%',
-        overflow: 'hidden',
-        background: 'var(--ink)',
-        borderRadius: 2,
-        boxShadow: '0 40px 80px rgba(14,13,11,0.18), 0 8px 20px rgba(14,13,11,0.08)',
-      }}>
-        <img
-          src={window.__resources ? window.__resources.headshot : "assets/headshot.webp"}
-          alt="Haoran Deng, tenor"
-          style={{
-            width: '100%', height: '100%',
-            objectFit: 'cover',
-            objectPosition: 'center top',
-            filter: 'grayscale(0.15) contrast(1.05) brightness(0.98) sepia(0.08)',
-          }}
-        />
-        {/* Dark vignette */}
-        <div aria-hidden style={{
-          position: 'absolute', inset: 0,
-          background: 'radial-gradient(ellipse at center, transparent 50%, rgba(14,13,11,0.25) 100%)',
-          pointerEvents: 'none',
-        }} />
-        {/* Bottom caption band */}
-        <div style={{
-          position: 'absolute', left: 0, right: 0, bottom: 0,
-          padding: '32px 24px 20px',
-          background: 'linear-gradient(to top, rgba(14,13,11,0.9), transparent)',
-          color: 'var(--ivory)',
-          display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end',
-        }}>
-          <div>
-            <div className="eyebrow" style={{ color: 'var(--gold-soft)', marginBottom: 4 }}>Photograph</div>
-            <div style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: 14 }}>New York, 2026</div>
-          </div>
-          <div style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: 14, color: 'var(--gold-soft)' }}>
-            plate i.
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-};
-
-window.Hero = Hero;
+export default Hero

@@ -1,8 +1,17 @@
-const Nav = () => {
-  const [scrolled, setScrolled] = React.useState(false);
-  const [open, setOpen] = React.useState(false);
+import { useState, useEffect } from 'react'
 
-  React.useEffect(() => {
+const Monogram = () => (
+  <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+    <circle cx="20" cy="20" r="19.5" stroke="var(--ink)" strokeWidth="1"/>
+    <text x="20" y="26" textAnchor="middle" fontFamily="var(--font-display)" fontStyle="italic" fontSize="16" fontWeight="400" fill="var(--ink)">HD</text>
+  </svg>
+);
+
+const Nav = () => {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -98,11 +107,4 @@ const Nav = () => {
   );
 };
 
-const Monogram = () => (
-  <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
-    <circle cx="20" cy="20" r="19.5" stroke="var(--ink)" strokeWidth="1"/>
-    <text x="20" y="26" textAnchor="middle" fontFamily="var(--font-display)" fontStyle="italic" fontSize="16" fontWeight="400" fill="var(--ink)">HD</text>
-  </svg>
-);
-
-window.Nav = Nav;
+export default Nav
